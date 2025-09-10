@@ -1,7 +1,7 @@
 const cells = document.querySelectorAll('.cell')
 
 let currentPlayer = "X";
-let isGameover = false;
+let isGameOver = false;
 
 const winningCombinations = [
 
@@ -15,7 +15,7 @@ const winningCombinations = [
 [2, 4, 6],
 ];
 
-cells.forEach((index , cell)=> {
+cells.forEach((cell , index)=> {
     cell.addEventListener( 'click' , () => handleClick(cell , index));
 });
 
@@ -34,7 +34,7 @@ function handleClick(cell, index) {
 
     if (checkDraw()) {
         alert("It's a draw!");
-        isGmeOver = true ;
+        isGameOver = true ;
         return ;
     }
     
@@ -55,6 +55,11 @@ function checkwin(){
  function checkDraw(){
     return [...cells].every(cell=> cell.textContent !== '');
  }
+
+ document.getElementById("Next-Button").addEventListener("click", () => {
+    window.location.href = "next.html"; 
+});
+
 
 
 
