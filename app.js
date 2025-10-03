@@ -1,64 +1,73 @@
-const cells = document.querySelectorAll('.cell')
-
+const cells = document.querySelectorAll('.cell');
 let currentPlayer = "X";
 let isGameOver = false;
 
 const winningCombinations = [
-
-[0, 1, 2],
-[3, 4, 5],
-[6, 7, 8],
-[0, 3, 6],
-[1, 4, 7],
-[2, 5, 8], 
-[0, 4, 8],
-[2, 4, 6],
+  [0, 1, 2],
+  [3, 4, 5],
+  [6, 7, 8],
+  [0, 3, 6],
+  [1, 4, 7],
+  [2, 5, 8],
+  [0, 4, 8],
+  [2, 4, 6],
 ];
 
-cells.forEach((cell , index)=> {
-    cell.addEventListener( 'click' , () => handleClick(cell , index));
-});
+function handleClick(cell) {
+  if (isGameOver || cell.textContent !== "") return;
 
-function handleClick(cell, index) {
-    if( isGameOver ||  cell.textContent !=='')
-        return;
+  cell.textContent = currentPlayer;
+  cell.classList.add(currentPlayer === "X" ? "x" : "o");
 
-    cell.textContent= currentPlayer;
+  if (checkWin()) {
+    setTimeout(() => alert(`${currentPlayer} wins!`), 10);
+    isGameOver = true;
+    return;
+  }
 
-    if(checkwin()){
-        alert(`${currentPlayer} wins !`);
-        isGameOver=true;
-        return;
+  if (checkDraw()) {
+    setTimeout(() => alert("It's a draw!"), 10);
+    isGameOver = true;
+    return;
+  }
 
-    }
-
-    if (checkDraw()) {
-        alert("It's a draw!");
-        isGameOver = true ;
-        return ;
-    }
-    
-    currentPlayer = currentPlayer === "X" ? "O"  : "X";
-
+  currentPlayer = currentPlayer === "X" ? "O" : "X";
 }
 
-function checkwin(){
-    return winningCombinations.some(combination => {
-        const [a, b, c]=combination;
-        return(
-            cells[a].textContent ===currentPlayer &&
-            cells[b].textContent ===currentPlayer &&
-            cells[c].textContent ===currentPlayer );
-    });
-
+function checkWin() {
+  return winningCombinations.some(([a, b, c]) => {
+    return (
+      cells[a].textContent === currentPlayer &&
+      cells[b].textContent === currentPlayer &&
+      cells[c].textContent === currentPlayer
+    );
+  });
 }
- function checkDraw(){
-    return [...cells].every(cell=> cell.textContent !== '');
- }
 
- document.getElementById("Next-Button").addEventListener("click", () => {
-    window.location.href = "next.html"; 
+function checkDraw() {
+  return [...cells].every(cell => cell.textContent !== "");
+}
+
+function resetGame() {
+  cells.forEach(cell => {
+    cell.textContent = "";
+    cell.classList.remove("x", "o");
+  });
+  currentPlayer = "X";
+  isGameOver = false;
+}
+
+// event listeners
+cells.forEach(cell => cell.addEventListener("click", () => handleClick(cell)));
+
+document.getElementById("Reset-Button").addEventListener("click", resetGame);
+
+document.getElementById("Next-Button").addEventListener("click", () => {
+  window.location.href = "video.html";
 });
+
+
+
 
 
 
